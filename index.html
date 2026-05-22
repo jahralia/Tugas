@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aksi Hijau - Tangerang Selatan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <div class="bg-green-600 p-2 rounded-lg text-white">
+                    <i data-lucide="leaf"></i>
+                </div>
+                <span class="text-xl font-bold text-green-700">Aksi Hijau</span>
+            </div>
+            <div class="hidden md:flex gap-6 font-medium text-stone-600">
+                <a href="#proyek" class="hover:text-green-600">Proyek</a>
+                <a href="#edukasi" class="hover:text-green-600">Edukasi</a>
+                <a href="#" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition" onclick="toggleModal(true)">Donasi Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="max-w-6xl mx-auto px-4 py-16 md:py-24 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6 text-stone-900">
+            Jaga Pesisir, <br/><span class="text-green-600">Hijaukan Tangerang Selatan</span>
+        </h1>
+        <p class="text-lg text-stone-600 mb-8 max-w-2xl mx-auto">
+            Mari berkolaborasi menanam 1.000 mangrove dan mengelola sampah warga untuk masa depan yang lebih lestari.
+        </p>
+        <button onclick="toggleModal(true)" class="bg-green-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-green-700 shadow-lg shadow-green-200">
+            Mulai Beraksi
+        </button>
+    </header>
+
+    <section id="proyek" class="max-w-6xl mx-auto px-4 py-16">
+        <h2 class="text-3xl font-bold mb-10">Proyek Aktif</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100">
+                <img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=800&q=80" alt="Mangrove" class="w-full h-48 object-cover rounded-xl mb-4">
+                <h3 class="text-xl font-semibold mb-2">Penanaman 1.000 Mangrove</h3>
+                <p class="text-stone-500 mb-4 text-sm">Pemulihan ekosistem pesisir untuk mencegah abrasi di wilayah sekitar.</p>
+                <div class="w-full bg-stone-100 rounded-full h-2.5 mb-2">
+                    <div class="bg-green-500 h-2.5 rounded-full" style="width: 65%"></div>
+                </div>
+                <div class="flex justify-between text-sm font-semibold mb-4">
+                    <span>Rp 65.000.000</span>
+                    <span class="text-stone-400">Target: Rp 100jt</span>
+                </div>
+                <button onclick="toggleModal(true)" class="w-full py-2 border-2 border-green-600 text-green-600 rounded-lg font-semibold hover:bg-green-50">Donasi</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="edukasi" class="bg-green-900 py-16 text-white">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-10">Pusat Edukasi</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="p-6 bg-green-800 rounded-xl">
+                    <i data-lucide="recycle" class="mb-4 text-green-300"></i>
+                    <h4 class="font-bold mb-2">Pilah Sampah</h4>
+                    <p class="text-green-100 text-sm">Pisahkan organik dan anorganik di rumah Anda.</p>
+                </div>
+                <div class="p-6 bg-green-800 rounded-xl">
+                    <i data-lucide="trash-2" class="mb-4 text-green-300"></i>
+                    <h4 class="font-bold mb-2">Kurangi Plastik</h4>
+                    <p class="text-green-100 text-sm">Beralih ke tas belanja guna ulang setiap hari.</p>
+                </div>
+                <div class="p-6 bg-green-800 rounded-xl">
+                    <i data-lucide="sprout" class="mb-4 text-green-300"></i>
+                    <h4 class="font-bold mb-2">Kompos Mandiri</h4>
+                    <p class="text-green-100 text-sm">Ubah sisa makanan menjadi pupuk tanaman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl p-8 max-w-md w-full shadow-2xl animate-in fade-in zoom-in duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Donasi Sekarang</h3>
+                <button onclick="toggleModal(false)" class="text-stone-400 hover:text-stone-600"><i data-lucide="x"></i></button>
+            </div>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Nominal Donasi (Rp)</label>
+                    <input type="number" class="w-full p-3 border border-stone-200 rounded-xl focus:ring-2 focus:ring-green-500 outline-none" placeholder="Masukkan nominal">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Metode Pembayaran</label>
+                    <select class="w-full p-3 border border-stone-200 rounded-xl">
+                        <option>QRIS</option>
+                        <option>Transfer Bank</option>
+                        <option>E-Wallet (Gopay/OVO)</option>
+                    </select>
+                </div>
+                <button onclick="handleDonation()" class="w-full bg-green-600 text-white py-3 rounded-xl font-semibold hover:bg-green-700">Kirim Donasi</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Modal Controls
+        function toggleModal(show) {
+            document.getElementById('modal').classList.toggle('hidden', !show);
+        }
+
+        // Logic
+        function handleDonation() {
+            toggleModal(false);
+            // Simulate processing
+            alert('Terima kasih! Donasi Anda telah tercatat demi lingkungan yang lebih baik.');
+        }
+
+        // Close on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleModal(false);
+        });
+    </script>
+</body>
+</html>
